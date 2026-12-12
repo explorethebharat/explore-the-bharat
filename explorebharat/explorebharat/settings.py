@@ -30,7 +30,7 @@ DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1"
+    "localhost,127.0.0.1,explorethebharat.abasthan.app"
 ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
