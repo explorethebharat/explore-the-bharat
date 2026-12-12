@@ -28,18 +28,15 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = [
-    host for host in [
-        os.environ.get("RENDER_EXTERNAL_HOSTNAME"),
-        "localhost",
-        "127.0.0.1",
-    ]
-    if host
-]
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    "localhost,127.0.0.1"
+).split(",")
+
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{host}"
+    f"https://{host.strip()}"
     for host in ALLOWED_HOSTS
-    if host not in ["localhost", "127.0.0.1"]
+    if host.strip() not in ["localhost", "127.0.0.1"]
 ]
 
 # Application definition
