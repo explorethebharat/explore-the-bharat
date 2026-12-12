@@ -1,5 +1,0 @@
-Django==6.1.4
-gunicorn
-whitenoise
-dj-database-url
-psycopg[binary]
