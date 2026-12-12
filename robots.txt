@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://explorethebharat.github.io/explore-the-bharat/sitemap.xml
