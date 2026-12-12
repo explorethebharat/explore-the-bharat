@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore the Bharat | Discover India, Your Way</title>
+
+    <meta name="description"
+          content="Explore India's beautiful destinations, budget trips, hotels, homestays, hostels and road trips with Explore the Bharat.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #263238;
+            line-height: 1.6;
+            background: #f8faf9;
+        }
+
+        :root {
+            --green: #087e68;
+            --dark-green: #075c4d;
+            --amber: #e5a323;
+            --light: #f0f7f4;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            background: white;
+            min-height: 75px;
+            padding: 14px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo .explore {
+            color: var(--green);
+        }
+
+        .logo .bharat {
+            color: var(--amber);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 190px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            padding: 10px 0;
+            list-style: none;
+        }
+
+        .dropdown:hover .dropdown-menu,
+        .dropdown:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 16px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #17211d;
+        }
+
+        .btn-amber:hover {
+            background: #ca8e16;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 570px;
+            padding: 100px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background:
+                linear-gradient(rgba(0,30,25,0.48), rgba(0,30,25,0.45)),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b")
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 28px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #64716d;
+        }
+
+        /* DESTINATIONS */
+
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .destination-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .destination-content {
+            padding: 20px;
+        }
+
+        .destination-content h3 {
+            color: var(--green);
+            margin-bottom: 9px;
+        }
+
+        .destination-content p {
+            color: #5f6b66;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .place-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 17px;
+        }
+
+        .place-list span {
+            background: var(--light);
+            color: var(--dark-green);
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .text-link {
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* TRAVEL SERVICES */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 27px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .service-card h3 {
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #64716d;
+            margin-bottom: 15px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: var(--light);
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 850px;
+            margin: 0 auto;
+            color: #53635d;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .contact-card h3 {
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #123c32;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer .footer-logo {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        footer .footer-logo span:first-child {
+            color: #66c6a5;
+        }
+
+        footer .footer-logo span:last-child {
+            color: #f5b544;
+        }
+
+        footer p {
+            color: #d7e8df;
+            margin: 8px 0;
+        }
+
+        footer a {
+            color: #f5c45e;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 17px;
+                box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                padding-left: 15px;
+            }
+
+            .destination-grid,
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 20px;
+            }
+
+            .destination-grid,
+            .service-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            section {
+                padding: 48px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="explore">Explore</span>
+            <span class="bharat">the Bharat</span>
+        </a>
+
+        <button class="menu-toggle" onclick="toggleMenu()"
+                aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+
+            <li>
+                <a href="#destinations" onclick="closeMenu()">Destinations</a>
+            </li>
+
+            <li class="dropdown">
+                <a href="#stay-options">Hotels ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#stay-options">Hotels</a></li>
+                    <li><a href="#stay-options">Homestays</a></li>
+                    <li><a href="#stay-options">Hostels</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#bike-rental" onclick="closeMenu()">Bike Rental</a></li>
+            <li><a href="#car-rental" onclick="closeMenu()">Car Rental</a></li>
+            <li><a href="#about" onclick="closeMenu()">About Us</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+
+        </ul>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Discover India, Your Way!</h1>
+
+            <p>
+                Explore beautiful destinations, budget-friendly trips,
+                unforgettable road journeys and unique stays across India.
+            </p>
+
+            <a class="btn btn-amber"
+               href="https://docs.google.com/forms/d/e/1FAIpQLSei0OSgG1c_Nf0zzQu5lsej3MUMDL7gDlyZTfNZYh564v7cHw/viewform?usp=publish-editor"
+               target="_blank" rel="noopener noreferrer">
+                Plan Your Trip
+            </a>
+
+            <a class="btn" href="#destinations">
+                Explore Destinations
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESTINATIONS SECTION -->
+
+    <section id="destinations">
+
+        <div class="section-heading">
+            <h2>Explore Destinations by State</h2>
+            <p>Discover India's mountains, valleys, rivers, beaches and culture.</p>
+        </div>
+
+        <div class="destination-grid">
+
+            <!-- ARUNACHAL -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba"
+                     alt="Himalayan mountains">
+
+                <div class="destination-content">
+
+                    <h3>Arunachal Pradesh</h3>
+
+                    <p>Explore monasteries, mountains, waterfalls and beautiful valleys.</p>
+
+                    <div class="place-list">
+                        <span>Tawang</span>
+                        <span>Anini</span>
+                        <span>Dirang</span>
+                        <span>Ziro</span>
+                        <span>Mechuka</span>
+                    </div>
+
+                    <a class="text-link" href="arunachal-pradesh/">
+                        Explore Arunachal →
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- HIMACHAL -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                     alt="Mountain landscape">
+
+                <div class="destination-content">
+
+                    <h3>Himachal Pradesh</h3>
+
+                    <p>Experience high-altitude deserts, snowy peaks and scenic villages.</p>
+
+                    <div class="place-list">
+                        <span>Spiti Valley</span>
+                        <span>Kalpa</span>
+                        <span>Chitkul</span>
+                        <span>Jispa</span>
+                        <span>Kaza</span>
+                    </div>
+
+                    <a class="text-link" href="himachal-pradesh/">
+                        Explore Himachal →
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- UTTARAKHAND -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+                     alt="Green mountain forest">
+
+                <div class="destination-content">
+
+                    <h3>Uttarakhand</h3>
+
+                    <p>Discover Himalayan valleys, forests, meadows and mountain villages.</p>
+
+                    <div class="place-list">
+                        <span>Harshil Valley</span>
+                        <span>Darma Valley</span>
+                        <span>Chopta</span>
+                        <span>Mussoorie</span>
+                        <span>Dhanaulti</span>
+                        <span>Kanatal</span>
+                    </div>
+
+                    <a class="text-link" href="#contact">Explore Uttarakhand →</a>
+
+                </div>
+            </div>
+
+
+            <!-- MEGHALAYA -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+                     alt="Lake and green hills">
+
+                <div class="destination-content">
+
+                    <h3>Meghalaya</h3>
+
+                    <p>Enjoy crystal-clear rivers, green hills, waterfalls and caves.</p>
+
+                    <div class="place-list">
+                        <span>Dawki</span>
+                        <span>Shillong</span>
+                        <span>Cherrapunji</span>
+                        <span>Mawlynnong</span>
+                    </div>
+
+                    <a class="text-link" href="#contact">Explore Meghalaya →</a>
+
+                </div>
+            </div>
+
+
+            <!-- RAJASTHAN -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245"
+                     alt="Rajasthan architecture">
+
+                <div class="destination-content">
+
+                    <h3>Rajasthan</h3>
+
+                    <p>Explore forts, palaces, desert adventures and royal heritage.</p>
+
+                    <div class="place-list">
+                        <span>Jaipur</span>
+                        <span>Jaisalmer</span>
+                        <span>Udaipur</span>
+                        <span>Jodhpur</span>
+                    </div>
+
+                    <a class="text-link" href="#contact">Explore Rajasthan →</a>
+
+                </div>
+            </div>
+
+
+            <!-- ANDAMAN -->
+
+            <div class="destination-card">
+
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206"
+                     alt="Tropical beach">
+
+                <div class="destination-content">
+
+                    <h3>Andaman & Nicobar Islands</h3>
+
+                    <p>Discover turquoise seas, tropical beaches and island adventures.</p>
+
+                    <div class="place-list">
+                        <span>Havelock</span>
+                        <span>Neil Island</span>
+                        <span>Port Blair</span>
+                    </div>
+
+                    <a class="text-link" href="#contact">Explore Andaman →</a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRAVEL SERVICES -->
+
+    <section id="stay-options">
+
+        <div class="section-heading">
+            <h2>Find Your Perfect Stay</h2>
+            <p>Choose accommodation according to your travel style and budget.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Hotels</h3>
+                <p>Find comfortable hotels for your next holiday.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSei0OSgG1c_Nf0zzQu5lsej3MUMDL7gDlyZTfNZYh564v7cHw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Book Now</a>
+            </div>
+
+            <div class="service-card">
+                <h3>Homestays</h3>
+                <p>Experience local culture and hospitality.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSei0OSgG1c_Nf0zzQu5lsej3MUMDL7gDlyZTfNZYh564v7cHw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Book Now</a>
+            </div>
+
+            <div class="service-card">
+                <h3>Hostels</h3>
+                <p>Find affordable stays for backpackers and solo travellers.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSei0OSgG1c_Nf0zzQu5lsej3MUMDL7gDlyZTfNZYh564v7cHw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Book Now</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BIKE AND CAR RENTAL -->
+
+    <section id="bike-rental">
+
+        <div class="section-heading">
+            <h2>Bike Rental</h2>
+            <p>Explore India's beautiful roads on two wheels.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Self-Drive Bike Trips</h3>
+                <p>Find bikes for mountain journeys, road trips and adventures.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeLbILjD9z4Ed3o1_MbaMB-urq2e9HCkdzaJeZM1vKgSm-rhA/viewform?usp=publish-editor">Book a Bike</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="car-rental">
+
+        <div class="section-heading">
+            <h2>Car Rental</h2>
+            <p>Plan comfortable road journeys with the right vehicle.</p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Self-Drive & Chauffeur-Driven Cars</h3>
+                <p>Find cars for family holidays, group journeys and road trips.</p>
+                <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSei0OSgG1c_Nf0zzQu5lsej3MUMDL7gDlyZTfNZYh564v7cHw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Book a Car</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT US -->
+
+    <section class="about" id="about">
+
+        <div class="section-heading">
+            <h2>About Explore the Bharat</h2>
+        </div>
+
+        <p>
+            Explore the Bharat is a travel platform created to help travellers
+            discover India's beautiful destinations and plan memorable journeys.
+            From budget trips and mountain road adventures to honeymoon holidays,
+            hotels, homestays and hostels, we aim to make travel planning easier
+            and more accessible.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT US -->
+
+    <section id="contact">
+
+        <div class="section-heading">
+            <h2>Contact Us</h2>
+            <p>Have a question or want to plan your next journey? Get in touch.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>Get in Touch</h3>
+
+                <p><strong>Email:</strong> explorethebharat0@gmail.com</p>
+                <p><strong>Phone:</strong> 9334150154</p>
+                <p><strong>WhatsApp:</strong> 9334150154</p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Plan Your Trip</h3>
+
+                <p>Tell us your destination, travel dates and requirements.</p>
+
+                <a class="btn"
+                   href="https://docs.google.com/forms/d/e/1FAIpQLSfVOQPYolUH9T2OHN_MfGB8_K8Uw2pRvvaaagAzQ7zD7EdIkA/viewform?usp=publish-editor">
+                    Submit an Enquiry
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            <span>Explore</span>
+            <span> the Bharat</span>
+        </div>
+
+        <p>Discover India. Experience Nature. Create Memories.</p>
+
+        <p>
+            <a href="#home">Home</a> |
+            <a href="#destinations">Destinations</a> |
+            <a href="#about">About Us</a> |
+            <a href="#contact">Contact</a>
+        </p>
+
+        <p>© 2026 Explore the Bharat. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navLinks").classList.remove("active");
+        }
+    </script>
+
+</body>
+</html>
