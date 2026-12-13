@@ -12,5 +12,10 @@ urlpatterns = [
 
 
     path('himachal-pradesh/', views.himachal, name='himachal'),
+
+    path('uttarakhand/', views.uttarakhand, name='uttarakhand'),
+    path('meghalaya/', views.meghalaya, name='meghalaya'),
+    path('rajasthan/', views.rajasthan, name='rajasthan'),
+    path('andaman-and-nicobar/', views.andaman, name='andaman'),
     
 ]
