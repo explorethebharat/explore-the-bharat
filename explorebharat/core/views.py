@@ -17,16 +17,14 @@ from django.shortcuts import redirect
 
 
 def uttarakhand(request):
-    return redirect("https://explorethebharat.github.io/explore-the-bharat/uttarakhand/")
-
+    return render(request, 'core/uttrakhand.html')
 
 def meghalaya(request):
-    return redirect("https://explorethebharat.github.io/explore-the-bharat/meghalaya/")
+    return render(request, 'core/meghalaya.html')
 
 
 def rajasthan(request):
-    return redirect("https://explorethebharat.github.io/explore-the-bharat/rajasthan/")
-
+    return render(request, 'core/rajasthan.html')
 
 def andaman(request):
-    return redirect("https://explorethebharat.github.io/explore-the-bharat/andaman-and-nicobar/")
+    return render(request, 'core/andaman.html')
